@@ -1,5 +1,9 @@
 # Changelog
 
+## Documentation (2026-12-24)
+
+- README: figures measured on the AMD Radeon 610M (Lenovo 82X5, macOS 15.8.5) and a screen recording of the same machine running a game through Metal.
+
 ## 0.1.2 (2026-12-24)
 
 - Disk image named `Install Hackintosh Video Tools`, with the app, the Applications shortcut and one folder with the documents and the Terminal launcher.

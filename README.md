@@ -6,6 +6,20 @@ macOS 13 or newer, x86_64 (Intel and AMD) and Apple silicon.
 
 ![Checklist](screenshots/checklist.jpg)
 
+## Measured on real hardware: AMD Radeon 610M
+
+Run on a Lenovo IdeaPad 1 82X5 (Ryzen 5 7520U, AMD Radeon 610M) with macOS Sequoia 15.8.5, on the open source driver from [hackintosh-radeon-610m-sequoia](https://github.com/RLuf/hackintosh-radeon-610m-sequoia): ten minutes of the four stress loads together with **0 errors**, and frames presented on screen at **59.8 per second**.
+
+<div align="center">
+
+![SuperTuxKart on Metal on the Radeon 610M](screenshots/radeon-610m-supertuxkart-metal.gif)
+
+</div>
+
+The same machine racing SuperTuxKart 1.5 through Metal at 87.8 frames per second (1024 x 576), screen recording. More captures and narrated videos, in English and Portuguese: [about.rogerluft.com.br/radeon-610m.html](https://about.rogerluft.com.br/radeon-610m.html).
+
+SuperTuxKart artwork is by the SuperTuxKart team and contributors, under CC BY-SA and compatible licenses: <https://supertuxkart.net>.
+
 ## Download
 
 [HackintoshVideoTools-0.1.2.dmg](https://github.com/RLuf/hackintosh-video-tools/releases/download/v0.1.2/HackintoshVideoTools-0.1.2.dmg) from the [releases](https://github.com/RLuf/hackintosh-video-tools/releases).
@@ -109,7 +123,7 @@ Every reading names its source. A sensor the machine does not publish, or a driv
 
 ## Screenshots
 
-The screenshots were taken on macOS 15.8.3 in a virtual machine with the Apple paravirtual GPU.
+The screenshots of the app were taken on macOS 15.8.3 in a virtual machine with the Apple paravirtual GPU. `radeon-610m-supertuxkart-metal.gif` is a screen recording made on the Lenovo 82X5 with the AMD Radeon 610M, macOS 15.8.5.
 
 ## Licence
 
