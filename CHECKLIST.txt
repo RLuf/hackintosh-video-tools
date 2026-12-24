@@ -1,0 +1,57 @@
+Hackintosh Video Tools: checklist on paper
+==========================================
+
+Machine: ____________________   GPU: ____________________   macOS: ____________
+
+A. Before the tests
+[ ] Booted from the EFI that carries the graphics driver
+[ ] Charger unplugged if the power chart in watts is wanted
+[ ] Other heavy apps closed
+
+B. Automatic tests (button "Run all tests")           PASS  FAIL  N/A
+Graphics driver attached (I/O Registry)                [ ]   [ ]   [ ]
+GPU performance counters published                     [ ]   [ ]   [ ]
+Displays driven by a Metal device                      [ ]   [ ]   [ ]
+Frames presented on screen (window server)             [ ]   [ ]   [ ]
+Metal devices and feature families                     [ ]   [ ]   [ ]
+Metal render: draw and read back                       [ ]   [ ]   [ ]
+Metal compute kernel against the CPU                   [ ]   [ ]   [ ]
+Metal render benchmark 1920x1080       ______ fps      [ ]   [ ]   [ ]
+Metal Performance Shaders (Gaussian blur)              [ ]   [ ]   [ ]
+MetalFX spatial upscaling                              [ ]   [ ]   [ ]
+Core Image on a Metal context (4K blur) ______ ms      [ ]   [ ]   [ ]
+SceneKit 3D render with Metal                          [ ]   [ ]   [ ]
+VideoToolbox hardware decode support by codec          [ ]   [ ]   [ ]
+VideoToolbox encoder list                              [ ]   [ ]   [ ]
+H.264 hardware encode 1080p            ______ fps      [ ]   [ ]   [ ]
+HEVC hardware encode 1080p             ______ fps      [ ]   [ ]   [ ]
+H.264 hardware decode 1080p            ______ fps      [ ]   [ ]   [ ]
+HEVC hardware decode 1080p             ______ fps      [ ]   [ ]   [ ]
+OpenGL accelerated context (legacy)                    [ ]   [ ]   [ ]
+OpenCL kernel on the GPU (legacy)                      [ ]   [ ]   [ ]
+
+C. Checks made by eye                                  PASS  FAIL
+Dock, menu bar and sidebars show blur and transparency  [ ]   [ ]
+Mission Control, Launchpad and minimise animate smoothly [ ]  [ ]
+Dynamic or animated wallpaper is drawn                  [ ]   [ ]
+QuickTime Player plays a 1080p H.264 file               [ ]   [ ]
+QuickTime Player plays a 4K HEVC file                   [ ]   [ ]
+Safari plays a 1080p stream in full screen              [ ]   [ ]
+Brightness keys and slider change the backlight         [ ]   [ ]
+Sleep and wake bring the picture back                   [ ]   [ ]
+External display shows a picture and hot-plugs          [ ]   [ ]
+Night Shift changes the colour temperature              [ ]   [ ]
+Screen recording records a moving window                [ ]   [ ]
+Maps renders the 3D globe                               [ ]   [ ]
+
+D. Stress (tab "Stress and consumption")
+Loads: [ ] render  [ ] compute  [ ] GPU memory  [ ] video encode
+Duration: ________   Render size: ____________   GPU memory filled: ________
+Render average ______ fps    worst p99 frame time ______ ms
+Encode average ______ fps    encoder: [ ] hardware  [ ] software
+Errors: ______               Thermal state at the end: ____________
+Peak system memory ______ MB   Peak swap ______ MB   Peak GPU memory ______ MB
+Peak battery discharge ______ W
+Picture intact after the stress (no artefacts, no frozen window): [ ] yes  [ ] no
+
+E. Report saved to ~/Documents/HackintoshVideoTools: [ ]

@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: CC-BY-4.0
+# Copyright (C) 2026 Roger Luft <https://github.com/RLuf>
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release, for example v0.1.2
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the image and publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          VERSION="${TAG#v}"
+          DMG="dist/HackintoshVideoTools-$VERSION.dmg"
+          NOTES="dist/RELEASE-NOTES-$TAG.md"
+          test -f "$DMG"
+          test -f "$NOTES"
+          (cd dist && sha256sum -c SHA256SUMS)
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$DMG" dist/SHA256SUMS --clobber
+            gh release edit "$TAG" --title "Hackintosh Video Tools $VERSION" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" "$DMG" dist/SHA256SUMS --target "$GITHUB_SHA" --title "Hackintosh Video Tools $VERSION" --notes-file "$NOTES"
+          fi
